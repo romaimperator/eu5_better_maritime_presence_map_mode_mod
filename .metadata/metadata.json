@@ -1,0 +1,11 @@
+﻿{
+	"name":	"Ye Olde Maritime Presence Map Mode Color",
+	"id":	"romaimperator.ye_olde_maritime_presence_map_mode_color",
+	"version":	"0.1.0",
+	"supported_game_version":	"1.1.10",
+	"short_description":	"Low maritime presence  is red, high maritime presence is green. Also shows presence for open sea tiles.",
+	"tags":	["Map", "User Interface"],
+	"relationships":	[],
+	"game_custom_data":	{
+}
+}
