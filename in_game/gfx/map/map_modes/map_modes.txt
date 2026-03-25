@@ -6488,6 +6488,76 @@ maritime = {
 	# color_mode = maritime
 	map_color = {
 		if = { limit = { "location_maritime_presence_power(scope:actor)" > 0 }
+			if = { limit = { "location_maritime_presence_power(scope:actor)" > 50 }
+				lerp = {
+					min_color = define:NMapColors|MAP_COLOR_MAX
+					max_color = define:NMapColors|MAP_COLOR_TOP
+					factor = {
+						value = "location_maritime_presence_power(scope:actor)"
+						# maritime presence power is 0-100, so we divide by 100 to get 0-1 and then since we're just handling the top half, we'd have 0.5-1 so we multiply by 2 to get 1-2 and then subtract 1 to get 0-1
+						divide = 50
+						subtract = 1
+					}
+				}
+			} else = {
+				lerp = {
+					min_color = define:NMapColors|MAP_COLOR_HIGH
+					max_color = define:NMapColors|MAP_COLOR_MAX
+					factor = {
+						value = "location_maritime_presence_power(scope:actor)"
+						# since here we're handling 0-50, we divide by 100 to get 0-0.5 and then multiply by 2 to get 0-1
+						divide = 50
+					}
+				}
+			}
+		}
+	}
+	small_map_names = province
+	medium_map_names = country
+	large_map_names = country
+
+	small_tooltip_context = location
+	medium_tooltip_context = location
+	large_tooltip_context = location
+
+	fill_in_impassable = no
+	flatmap_behaviour = Always
+	use_fow = no
+
+	force_brown_in_flatmap = yes
+
+	category = geopolitics
+	index = 1
+
+	map_markers = {
+		market_marker = no
+		fort_marker = no
+		toll_marker = no
+	}
+
+	gradient_parameters = {
+		zoom_step = @zoom_step_near
+
+		gradient_alpha_inside = 	@data_gradient_alpha_inside
+		gradient_alpha_outside = 	@data_gradient_alpha_outside
+		gradient_width = 			@data_gradient_width
+		gradient_color_mult =		@data_gradient_color_mult
+		edge_width = 				@data_edge_width
+		edge_sharpness = 			@data_edge_sharpness
+		edge_alpha = 				@data_edge_alpha
+		edge_color_mult = 			@data_edge_color_mult
+		before_lighting_blend =		@data_before_lighting_blend
+		after_lighting_blend =		@data_after_lighting_blend
+	}
+	refresh_colors_on_selection_change = yes
+	color_refresh_counters = { Day  }
+	color_and_names_refresh_counters = { LocationOwnerChanged CountryStatus }
+}
+
+maritime_original_red_green = {
+	# color_mode = maritime
+	map_color = {
+		if = { limit = { "location_maritime_presence_power(scope:actor)" > 0 }
 			lerp = {
 				min_color = define:NMapColors|MAP_COLOR_LOW
 				max_color = define:NMapColors|MAP_COLOR_HIGH
