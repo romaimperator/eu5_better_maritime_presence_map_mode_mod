@@ -1,7 +1,7 @@
 ﻿{
 	"name":	"Better Maritime Presence Map Mode - Local",
 	"id":	"romaimperator.better_maritime_presence_map_mode",
-	"version":	"0.2.0",
+	"version":	"0.2.1",
 	"supported_game_version":	"1.1.10",
 	"short_description":	"Low maritime presence is dark-green, high maritime presence is light-blue. Also shows presence for open sea tiles.",
 	"tags":	["Map", "User Interface"],
